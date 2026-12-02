@@ -5,10 +5,10 @@
 		public static string GetResult()
 		{
 			char[] waypointPattern = "roygbvroygbv".ToCharArray();
-			char[] input = File.ReadAllLines("Day2/Day2_Data.txt")[0].ToCharArray();
+			char[] input = File.ReadAllLines("Day2/Day2_Data_TEST.txt")[0].ToCharArray();
 
 			//calculated initial step from stating position 'r' to first waypoint of instruction set.
-			int totalDistance = waypointPattern.IndexOf(input[0]);
+			int totalDistance = input[0] == waypointPattern[0] ? 6 : waypointPattern.IndexOf(input[0]);
 			
 			for (int i = 0; i < input.Length - 1; i++)
 			{
