@@ -6,11 +6,9 @@
 		{
 			char[] waypointPattern = "roygbv".ToCharArray();
 			char[] input = File.ReadAllLines("Day2/Day2_Data.txt")[0].ToCharArray();
-			Dictionary<char, int> travelDistance = waypointPattern.ToDictionary(c => c, c => waypointPattern.IndexOf(c));
 			
-			travelDistance[waypointPattern[0]] = 6;
-
-			travelDistance = travelDistance.OrderByDescending(x => x.Value).ToDictionary(x => x.Key, x => x.Value);
+			Dictionary<char, int> travelDistance = waypointPattern
+				.ToDictionary(c => c, c => GetWaypointDistanceNew(0, waypointPattern.IndexOf(c), waypointPattern.Length));
 			
 			char[] orderedInput = input.OrderByDescending(c => travelDistance[c]).ToArray();
 
